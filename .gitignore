@@ -1,0 +1,7 @@
+# Local data and notebook caches
+data/*.csv
+data/*.csv.gz
+.ipynb_checkpoints/
+__pycache__/
+.venv/
+.env
