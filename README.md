@@ -1,33 +1,29 @@
 # Student Dropout Risk Analysis — 2026
 
-A Jupyter Notebook with answers to the nine Foundations of Computer Science questions. Code comments are short and use simple English.
+Foundations of Computer Science — Jupyter Notebook project.
+
+## Files
+
+- `student_dropout_analysis_2026.ipynb`: code and saved results for all nine questions.
+- `requirements.txt`: Python packages needed to run the notebook.
+- `.gitignore`: excludes local student data and Jupyter checkpoints from Git commits.
+- `data/README.txt`: instructions for where to place the original dataset.
 
 ## How to run
 
-1. Download and extract the project ZIP.
-2. Open a terminal inside the project directory.
-3. Install packages: `python -m pip install -r requirements.txt`
-4. Start JupyterLab: `jupyter lab`
-5. Open `student_dropout_analysis_2026.ipynb`.
-6. Choose **Kernel → Restart Kernel and Run All Cells**.
+1. Download `student_dropout_risk_2026.csv.gz` from the course dataset link and put it into the `data` folder. Keep the `.gz` extension.
+2. In the project folder run `python -m pip install -r requirements.txt`.
+3. Start JupyterLab with `python -m jupyterlab`.
+4. Open `student_dropout_analysis_2026.ipynb`, then choose **Kernel -> Restart Kernel and Run All Cells**.
+5. Questions 8 and 9 download the external GDP data directly from Our World in Data, so internet access is required.
 
-## Data
+## Saved run
 
-Place `student_dropout_risk_2026.csv.gz` in the `data/` directory. This compressed data file is included **only in the downloadable ZIP** so that the project can run locally, but is excluded from GitHub using `.gitignore`. Please do not publish student-level records without permission.
+The notebook contains saved outputs from an execution using the provided 100,000-student dataset. Those outputs include 197 students matching the Question 1 filter and zero rows violating Question 4's unit-total condition. The GDP data yielded 199 country-level records in that saved run. Because GDP is downloaded at runtime, future outputs may change when the source is updated.
 
-## Results verified on the supplied student dataset
+## Sources and privacy
 
-- 100,000 students; 34 columns; no missing cells.
-- Q1: 197 at-risk students.
-- Q4: 0 rows with incorrect unit totals.
-- Q7: risk-score dropout rates range from 0.1528 at score 0 to 0.9000 at score 8.
+- Student dataset: course-provided `student_dropout_risk_2026.csv.gz`.
+- GDP per capita: [Our World in Data](https://ourworldindata.org/grapher/gdp-per-capita-worldbank).
 
-## Internet access for GDP
-
-Q8 fetches the GDP per capita file **directly** from the URL given by the professor at Our World in Data. Q9 joins by ISO3 code and reports the dropout rate by continent for matched students. Run both questions with an active internet connection. The external GDP fetch was not independently verified from this offline workspace.
-
-## GitHub
-
-Track code and explanatory files in GitHub; do **not** commit the source student data or `.ipynb_checkpoints`. If using Git locally, run `git status` before pushing to check that `data/student_dropout_risk_2026.csv.gz` is ignored.
-
-Data source: [Our World in Data — GDP per capita](https://ourworldindata.org/grapher/gdp-per-capita-worldbank).
+The raw student dataset is intentionally not included in this archive or tracked by Git.
